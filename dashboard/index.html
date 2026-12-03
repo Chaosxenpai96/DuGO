@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuGO Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-box">
+    <h1>DuGO Admin</h1>
+    <p class="muted">Sign in with an admin account to see live donor and request activity.</p>
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="error" role="alert"></p>
+    <button type="submit" class="btn primary">Sign in</button>
+    <p class="muted small">No Firebase project connected yet? <a href="?demo=1">Open the demo with sample data</a>.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="drop" aria-hidden="true"></span><strong>DuGO</strong> <span class="muted">Admin</span></div>
+    <div class="top-right">
+      <span id="status" class="pill">Connecting…</span>
+      <button id="signOut" class="btn ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <div id="demoBanner" class="banner" hidden>Showing sample data. Connect Firebase in <code>firebase-config.js</code> to see your real users and requests.</div>
+
+  <main>
+    <section class="kpis" aria-label="Summary">
+      <div><span class="k-num" id="kUsers">–</span><span class="k-label">Users</span><span class="k-sub" id="kUsersSub"></span></div>
+      <div><span class="k-num" id="kOpen">–</span><span class="k-label">Open requests</span><span class="k-sub" id="kOpenSub"></span></div>
+      <div><span class="k-num" id="kRate">–</span><span class="k-label">Fulfilled rate</span><span class="k-sub" id="kRateSub"></span></div>
+      <div><span class="k-num" id="kDonors">–</span><span class="k-label">Donors available</span><span class="k-sub" id="kDonorsSub"></span></div>
+    </section>
+
+    <section class="panel board-panel">
+      <div class="panel-head">
+        <h2>Blood type supply and demand</h2>
+        <p class="muted">Registered donors on the left, open requests on the right. Red text marks types where requests outnumber donors.</p>
+      </div>
+      <div id="board" class="board"></div>
+    </section>
+
+    <div class="two">
+      <section class="panel">
+        <div class="panel-head"><h2>Last 30 days</h2><p class="muted">New requests and new sign-ups per day.</p></div>
+        <div class="chart-wrap"><canvas id="trend" aria-label="Line chart of new requests and sign-ups per day"></canvas></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Map</h2><p class="muted"><span class="dot req"></span>Open requests <span class="dot don"></span>Donors</p></div>
+        <div id="map" class="map"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head row">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tabReq" aria-selected="true">Requests</button>
+          <button role="tab" id="tabUsers" aria-selected="false">Users</button>
+        </div>
+        <input id="search" type="search" placeholder="Search name, hospital or blood type" aria-label="Search">
+      </div>
+      <div class="table-wrap"><table id="table"></table></div>
+      <p id="tableNote" class="muted small"></p>
+    </section>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

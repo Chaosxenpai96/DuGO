@@ -1,5 +1,9 @@
 {
   "firestore": {
     "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "dashboard",
+    "ignore": ["make-admin.js", "README.md", "**/.*", "**/node_modules/**"]
   }
 }
